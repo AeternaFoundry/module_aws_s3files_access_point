@@ -16,6 +16,9 @@ Optional:
             - owner_uid (required)
             - permissions (required)
         - path (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -35,6 +38,10 @@ EOT
       })))
       path = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 

@@ -28,5 +28,13 @@ resource "aws_s3files_access_point" "s3files_access_points" {
       path = root_directory.value.path
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
